@@ -1,0 +1,12 @@
+1;Qual é a capital do Brasil?;A) Rio de Janeiro;B) Brasília;C) São Paulo;D) Salvador;B;facil
+2;Quantos lados tem um triângulo?;A) Dois;B) Três;C) Quatro;D) Cinco;B;facil
+3;Qual planeta é conhecido como planeta vermelho?;A) Vênus;B) Júpiter;C) Marte;D) Saturno;C;facil
+4;Em qual ano o Brasil foi descoberto (chegada de Cabral)?;A) 1492;B) 1500;C) 1510;D) 1520;B;facil
+5;Quem pintou a Mona Lisa?;A) Van Gogh;B) Picasso;C) Da Vinci;D) Monet;C;medio
+6;Qual é o maior oceano da Terra?;A) Atlântico;B) Índico;C) Ártico;D) Pacífico;D;medio
+7;Qual elemento químico tem símbolo Au?;A) Prata;B) Ouro;C) Alumínio;D) Urânio;B;medio
+8;Em programação, o que significa a sigla API?;A) Aplicação de Interface;B) Interface de Programação de Aplicações;C) Acesso Público à Internet;D) Algoritmo de Processamento Interno;B;medio
+9;Qual físico propôs a teoria da relatividade restrita?;A) Newton;B) Einstein;C) Bohr;D) Hawking;B;dificil
+10;Qual é o valor aproximado de π (pi) com duas casas?;A) 3,12;B) 3,14;C) 3,16;D) 3,18;B;dificil
+11;Quem escreveu 'Dom Casmurro'?;A) Machado de Assis;B) José de Alencar;C) Euclides da Cunha;D) Castro Alves;A;dificil
+12;Em qual camada da atmosfera fica a maior parte do ozônio?;A) Troposfera;B) Estratosfera;C) Mesosfera;D) Termosfera;B;dificil

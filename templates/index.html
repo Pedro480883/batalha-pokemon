@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Batalha Pokémon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="bg-pattern" aria-hidden="true"></div>
+  <header class="top">
+    <h1>Batalha <span>Pokémon</span></h1>
+    <p class="tag">PokeAPI · escolha pelo card · duelo por turnos</p>
+  </header>
+
+  <main id="app">
+    <section class="panel setup" id="setup-panel">
+      <div class="row controls">
+        <label>
+          Pokémon por time
+          <select id="team-size">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </label>
+        <div class="target-toggle" role="group" aria-label="Para qual time adicionar">
+          <span class="muted">Ao clicar no card, adicionar a:</span>
+          <button type="button" class="toggle active" data-target="player" id="btn-target-player">Meu time</button>
+          <button type="button" class="toggle" data-target="foe" id="btn-target-foe">Adversário</button>
+        </div>
+      </div>
+
+      <div class="teams-row">
+        <div class="team-box" id="team-player">
+          <h2>Meu time</h2>
+          <div class="slots" id="slots-player"></div>
+        </div>
+        <div class="team-box" id="team-foe">
+          <h2>Adversário</h2>
+          <div class="slots" id="slots-foe"></div>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <input type="search" id="search-name" placeholder="Buscar por nome (ex.: pikachu)" autocomplete="off" />
+        <button type="button" id="btn-search">Buscar</button>
+      </div>
+
+      <p class="muted catalog-hint">
+        Clique num Pokémon para ver tipos, vantagens e golpes; depois adicione ao time.
+      </p>
+      <div class="catalog-head">
+        <h2>Grade</h2>
+        <div class="pager">
+          <button type="button" id="btn-prev" disabled>Anterior</button>
+          <span id="catalog-meta" class="muted"></span>
+          <button type="button" id="btn-next">Próxima</button>
+        </div>
+      </div>
+      <div class="catalog" id="catalog"></div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="btn-start" disabled>Iniciar batalha</button>
+      </div>
+    </section>
+
+    <section class="panel battle hidden" id="battle-panel">
+      <div class="arena">
+        <div class="fighter foe">
+          <img id="foe-sprite" alt="" />
+          <div class="name" id="foe-name"></div>
+          <div class="hpbar"><div class="hpfill" id="foe-hp-fill"></div></div>
+          <div class="hpnums" id="foe-hp-text"></div>
+        </div>
+        <div class="fighter player">
+          <img id="player-sprite" alt="" />
+          <div class="name" id="player-name"></div>
+          <div class="hpbar"><div class="hpfill" id="player-hp-fill"></div></div>
+          <div class="hpnums" id="player-hp-text"></div>
+        </div>
+      </div>
+
+      <div class="bench" id="bench-player"></div>
+
+      <div class="moves" id="moves-container"></div>
+      <div class="switch-hint hidden" id="switch-hint">Seu Pokémon caiu — escolha outro no banco abaixo.</div>
+
+      <div class="log" id="battle-log" role="log" aria-live="polite"></div>
+
+      <div class="actions">
+        <button type="button" class="ghost" id="btn-reset">Nova seleção</button>
+      </div>
+    </section>
+
+    <div class="modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-card">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Fechar">×</button>
+        <div class="modal-body">
+          <img id="modal-art" alt="" />
+          <div class="modal-info">
+            <h2 id="modal-title"></h2>
+            <p id="modal-types" class="types"></p>
+            <div class="modal-section">
+              <h3>Defesa</h3>
+              <p id="modal-def"></p>
+            </div>
+            <div class="modal-section">
+              <h3>Ataque (STAB)</h3>
+              <p id="modal-atk"></p>
+            </div>
+            <div class="modal-section">
+              <h3>Golpes (API)</h3>
+              <ul id="modal-moves"></ul>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="primary" id="modal-add-player">Meu time</button>
+              <button type="button" class="secondary" id="modal-add-foe">Adversário</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast"></div>
+    <div class="overlay hidden" id="end-overlay">
+      <div class="end-card">
+        <h2 id="end-title"></h2>
+        <button type="button" class="primary" id="end-restart">Jogar de novo</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
